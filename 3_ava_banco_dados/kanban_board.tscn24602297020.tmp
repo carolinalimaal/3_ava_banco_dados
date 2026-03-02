@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b7tpxkmu8e2vc"]
+
+[ext_resource type="Script" uid="uid://l7u5268bmpmq" path="res://kanban_board.gd" id="1_ar14p"]
+
+[node name="KanbanBoard" type="Control" unique_id=516896290]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ar14p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=119841184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="AppTitle" type="Label" parent="VBoxContainer" unique_id=2046856316]
+layout_mode = 2
+text = "Kanban Board"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1139281727]
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="ColumnsContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1646361581]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="PopupDialog" type="ConfirmationDialog" parent="." unique_id=584000161]
+oversampling_override = 1.0
+title = "Dados da Tarefa"
+position = Vector2i(0, 36)
+size = Vector2i(200, 192)
+ok_button_text = "Salvar"
+cancel_button_text = "Cancelar"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopupDialog" unique_id=902835252]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 143.0
+
+[node name="TitleInput" type="LineEdit" parent="PopupDialog/VBoxContainer" unique_id=1627075331]
+layout_mode = 2
+placeholder_text = "Título da Tarefa"
+
+[node name="DescriptionInput" type="TextEdit" parent="PopupDialog/VBoxContainer" unique_id=1035728028]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+placeholder_text = "Descrição (Opcional)"

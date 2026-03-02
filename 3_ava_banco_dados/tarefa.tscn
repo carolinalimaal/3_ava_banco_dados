@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://djoindq2ue8e2"]
+
+[ext_resource type="Script" uid="uid://bcx2c12mfusmi" path="res://tarefa.gd" id="1_p2o56"]
+[ext_resource type="FontFile" uid="uid://ptwg6xn1p00k" path="res://assets/fonts/Roboto/static/Roboto-Regular.ttf" id="2_4ghsh"]
+[ext_resource type="FontFile" uid="uid://dntav335u0t0l" path="res://assets/fonts/Roboto/static/Roboto-SemiBold.ttf" id="2_72a7t"]
+[ext_resource type="Texture2D" uid="uid://beadlpmlqqm0e" path="res://assets/icons/edit_16dp_E3E3E3_FILL0_wght400_GRAD0_opsz20.svg" id="3_sq17x"]
+[ext_resource type="Texture2D" uid="uid://kx6lro1ojwxk" path="res://assets/icons/delete_16dp_E3E3E3_FILL0_wght400_GRAD0_opsz20.svg" id="4_72a7t"]
+[ext_resource type="FontFile" uid="uid://blxdxbmld60ge" path="res://assets/fonts/Roboto/static/Roboto-Medium.ttf" id="6_72a7t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_72a7t"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Tarefa" type="PanelContainer" unique_id=1960002106]
+custom_minimum_size = Vector2(260, 82)
+offset_right = 260.0
+offset_bottom = 82.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_72a7t")
+script = ExtResource("1_p2o56")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1134480721]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=894114006]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1345210691]
+custom_minimum_size = Vector2(252, 23)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_72a7t")
+text = "Título"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1763921710]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EditButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2123200500]
+layout_mode = 2
+icon = ExtResource("3_sq17x")
+
+[node name="DeleteButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1325013138]
+layout_mode = 2
+icon = ExtResource("4_72a7t")
+
+[node name="Description" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1208201326]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_4ghsh")
+theme_override_font_sizes/normal_font_size = 14
+text = "Descricao"
+
+[node name="Status" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=160209081]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_72a7t")
+theme_override_font_sizes/font_size = 14
+alignment = 1

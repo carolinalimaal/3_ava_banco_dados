@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c4xk80sgg7vwf"]
+
+[ext_resource type="Script" uid="uid://cqoxlwis6jsx5" path="res://coluna.gd" id="1_d8l2k"]
+[ext_resource type="FontFile" uid="uid://cpigywbjjb6he" path="res://assets/fonts/Roboto/static/Roboto-Bold.ttf" id="2_jx767"]
+[ext_resource type="Texture2D" uid="uid://dkspv6s3l3rdn" path="res://assets/icons/add_16dp_E3E3E3_FILL0_wght400_GRAD0_opsz20.svg" id="3_jx767"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jx767"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Coluna" type="PanelContainer" unique_id=1586211302]
+offset_right = 310.0
+offset_bottom = 84.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jx767")
+script = ExtResource("1_d8l2k")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1233633431]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1404352258]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=870024889]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jx767")
+theme_override_font_sizes/font_size = 18
+text = "Nome"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="AddTaskButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1362290711]
+layout_mode = 2
+size_flags_horizontal = 8
+icon = ExtResource("3_jx767")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1924584804]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TasksContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=320315573]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
